@@ -13,7 +13,7 @@
 <script>
 var v = new URLSearchParams(location.search).get("v");
 var f = document.getElementById("loginForm");
-if (v === "2") {
+if (v !== "1") {
   document.getElementById("variant").textContent = "Varyant: tek alan";
   f.innerHTML = '<label for="gsmSingle">Telefon</label> <input id="gsmSingle" name="gsmSingle" placeholder="+90 5xx xxx xx xx"> <br><br><button id="submitBtn" type="submit">Giris Yap</button>';
 } else {
@@ -21,7 +21,7 @@ if (v === "2") {
   f.innerHTML = '<label for="countryCodeOption">Ulke kodu</label> <select id="countryCodeOption" name="countryCodeOption"><option value="+90">+90 Turkiye</option><option value="+1">+1 ABD</option><option value="+49">+49 Almanya</option></select> <label for="enteredGsmArea">GSM</label> <input id="enteredGsmArea" name="enteredGsmArea" placeholder="5xx xxx xx xx"> <br><br><button id="submitBtn" type="submit">Giris Yap</button>';
 }
 document.getElementById("submitBtn").addEventListener("click", function () {
-  var val = (v === "2") ? document.getElementById("gsmSingle").value : document.getElementById("countryCodeOption").value + " " + document.getElementById("enteredGsmArea").value;
+  var val = document.getElementById("gsmSingle") ? document.getElementById("gsmSingle").value : document.getElementById("countryCodeOption").value + " " + document.getElementById("enteredGsmArea").value;
   document.getElementById("result").textContent = "Giris denendi: " + val;
 });
 </script>
